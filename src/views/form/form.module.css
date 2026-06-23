@@ -1,0 +1,55 @@
+﻿/* TOP BAR */
+.wrapper { min-height: 100vh; background: #FAF7F2; }
+.topBar { position: sticky; top: 0; z-index: 40; background: rgba(250,247,242,0.92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid #E8DFD0; }
+.topBarInner { max-width: 780px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.backBtn { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; cursor: pointer; font-family: inherit; font-size: 14.5px; font-weight: 600; color: #5C544A; padding: 7px 10px; border-radius: 8px; transition: background 0.15s, color 0.15s; }
+.backBtn:hover { color: #241F1A; background: #F0E8DB; }
+.seal { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; color: #241F1A; }
+.sealIcon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: #C0633D; color: #fff; }
+
+/* FORM BODY */
+.formBody { max-width: 780px; margin: 0 auto; padding: clamp(34px,5vw,56px) 24px 72px; }
+.formKicker { font-family: "Spline Sans Mono", monospace; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #9E4E2E; margin-bottom: 10px; }
+.formTitle { font-family: "Newsreader", serif; font-weight: 500; font-size: clamp(30px,5vw,44px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; color: #241F1A; }
+.formSubtitle { font-size: 16px; color: #5C544A; margin: 0; max-width: 46em; }
+.formDisclaimer { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #6B6356; background: #F4ECDF; border: 1px solid #E8DCC9; border-radius: 10px; padding: 11px 14px; margin: 20px 0 36px; }
+
+/* SECTIONS STACK */
+.sectionsStack { display: flex; flex-direction: column; gap: 22px; }
+.formSection { background: #fff; border: 1px solid #ECE3D4; border-radius: 18px; padding: clamp(22px,3vw,32px); display: flex; flex-direction: column; gap: 24px; box-shadow: 0 1px 3px rgba(60,40,20,0.04); }
+.sectionMeta { display: flex; flex-direction: column; gap: 4px; }
+.sectionKicker { font-family: "Spline Sans Mono", monospace; font-size: 12px; letter-spacing: 0.12em; color: #9E4E2E; }
+.sectionTitle { font-family: "Newsreader", serif; font-weight: 600; font-size: 23px; margin: 0; color: #241F1A; }
+
+/* FIELDSET / LEGEND */
+.fieldset { border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.legend { font-weight: 600; font-size: 15.5px; color: #241F1A; padding: 0; }
+
+/* PILLS */
+.pillGroup { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border: 1px solid #E4DBCD; border-radius: 999px; background: #FAF7F2; cursor: pointer; font-size: 14.5px; color: #3A342C; transition: border-color 0.15s, background 0.15s; }
+.pill:has(input:checked) { border-color: #C0633D; background: #FDF1EC; }
+.pill:hover { border-color: #C0633D; }
+.pillInput { accent-color: #C0633D; width: 15px; height: 15px; margin: 0; flex: none; }
+
+/* NUMBER INPUTS */
+.numberGroup { display: flex; flex-wrap: wrap; gap: 18px; }
+.numberLabel { display: flex; flex-direction: column; gap: 8px; }
+.numberLabelText { font-weight: 600; font-size: 15.5px; color: #241F1A; }
+.numberInput { border: 1px solid #E4DBCD; border-radius: 10px; padding: 11px 14px; font-size: 15px; font-family: inherit; background: #FAF7F2; max-width: 130px; transition: border-color 0.15s; }
+.numberInput:focus { border-color: #C0633D; outline: none; }
+
+/* BENS LIST */
+.bensList { display: flex; flex-direction: column; gap: 2px; }
+.bensRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #F0E8DB; padding: 10px 0; }
+.bensRow:last-child { border-bottom: none; }
+.bensLabel { font-size: 15px; color: #3A342C; }
+.bensPills { display: flex; gap: 8px; }
+.bensPill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid #E4DBCD; border-radius: 999px; background: #FAF7F2; cursor: pointer; font-size: 14px; color: #3A342C; transition: border-color 0.15s; }
+.bensPill:has(input:checked) { border-color: #C0633D; background: #FDF1EC; }
+.bensPill:hover { border-color: #C0633D; }
+.bensPillInput { accent-color: #C0633D; width: 14px; height: 14px; margin: 0; }
+
+/* SUBMIT */
+.submitBtn { margin-top: 32px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 18px; border: none; border-radius: 12px; background: #C0633D; color: #fff; font-weight: 700; font-size: 17px; cursor: pointer; font-family: inherit; box-shadow: 0 12px 30px -12px rgba(192,99,61,0.8); transition: background 0.15s; }
+.submitBtn:hover { background: #9E4E2E; }

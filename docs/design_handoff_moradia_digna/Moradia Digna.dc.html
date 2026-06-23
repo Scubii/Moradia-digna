@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Public Sans',system-ui,sans-serif;background:#FAF7F2;color:#2A2520;-webkit-font-smoothing:antialiased;line-height:1.55;}
+::selection{background:#C0633D;color:#fff;}
+a{color:inherit;text-decoration:none;}
+:focus-visible{outline:2px solid #C0633D;outline-offset:3px;border-radius:3px;}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+</style>
+</helmet>
+
+<sc-if value="{{ showHome }}" hint-placeholder-val="{{ true }}">
+<header style="position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.4) blur(10px);background:rgba(250,247,242,0.82);border-bottom:1px solid #E8DFD0;">
+  <nav aria-label="Navegação principal" style="max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <a href="#topo" style="display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-0.02em;font-size:18px;">
+      <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#C0633D;color:#fff;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+      </span>
+      Moradia Digna
+    </a>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;">
+      <a href="#problema" style="padding:8px 12px;border-radius:8px;color:#5C544A;font-weight:500;" style-hover="background:#F0E8DB;color:#2A2520;">O problema</a>
+      <a href="#solucao" style="padding:8px 12px;border-radius:8px;color:#5C544A;font-weight:500;" style-hover="background:#F0E8DB;color:#2A2520;">Solução</a>
+      <a href="#etapas" style="padding:8px 12px;border-radius:8px;color:#5C544A;font-weight:500;" style-hover="background:#F0E8DB;color:#2A2520;">Etapas</a>
+      <a href="#impacto" style="padding:8px 12px;border-radius:8px;color:#5C544A;font-weight:500;" style-hover="background:#F0E8DB;color:#2A2520;">Impacto</a>
+      <button type="button" onClick="{{ goForm }}" style="padding:9px 16px;border-radius:8px;background:#2A2520;color:#fff;font-weight:600;border:none;cursor:pointer;font-family:inherit;font-size:14.5px;" style-hover="background:#C0633D;">Fazer diagnóstico</button>
+    </div>
+  </nav>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <section style="scroll-margin-top:80px;position:relative;overflow:hidden;background:radial-gradient(120% 80% at 85% 0%, #F4ECDF 0%, #FAF7F2 55%);">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,104px) 24px clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(36px,5vw,72px);align-items:center;">
+      <div>
+        <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);display:inline-flex;align-items:center;gap:8px;font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#9E4E2E;background:#F4E4D8;border:1px solid #E8C9B5;padding:6px 12px;border-radius:999px;">
+          <span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#C0633D;display:inline-block;"></span>
+          Projeto escolar · 2026
+        </div>
+        <h1 data-reveal data-reveal-delay="80" style="opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) .05s,transform .7s cubic-bezier(.2,.7,.2,1) .05s;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(40px,6.5vw,72px);line-height:1.04;letter-spacing:-0.02em;margin:22px 0 0;color:#241F1A;">
+          Moradia digna não é privilégio.<br><em style="font-style:italic;color:#C0633D;">É direito de todos.</em>
+        </h1>
+        <p data-reveal data-reveal-delay="160" style="opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);font-size:clamp(17px,2vw,20px);color:#5C544A;max-width:30em;margin:22px 0 0;">
+          O Moradia Digna nasce para reduzir o número de casas em condições precárias e insalubres — começando pelo bairro, casa por casa, com mutirões, parcerias e conhecimento que transforma.
+        </p>
+        <div data-reveal data-reveal-delay="240" style="opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;">
+          <a href="#problema" style="display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:10px;background:#C0633D;color:#fff;font-weight:600;font-size:16px;box-shadow:0 8px 24px -10px rgba(192,99,61,0.7);" style-hover="background:#9E4E2E;">
+            Entenda a causa
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#solucao" style="display:inline-flex;align-items:center;padding:14px 24px;border-radius:10px;background:transparent;border:1.5px solid #D8CBB8;color:#2A2520;font-weight:600;font-size:16px;" style-hover="border-color:#2A2520;background:#fff;">Nossa proposta</a>
+        </div>
+      </div>
+
+      <div data-reveal data-reveal-delay="200" style="opacity:0;transform:translateY(24px) scale(.98);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);position:relative;">
+        <div role="img" aria-label="Espaço para foto de uma comunidade atendida pelo projeto" style="aspect-ratio:4/5;border-radius:18px;border:1px solid #E4DBCD;background:repeating-linear-gradient(45deg,#EDE4D6,#EDE4D6 13px,#F3ECE0 13px,#F3ECE0 26px);display:flex;align-items:flex-end;padding:18px;box-shadow:0 30px 60px -30px rgba(60,40,20,0.35);">
+          <span style="font-family:'Spline Sans Mono',monospace;font-size:12px;color:#8A7E6C;background:#FAF7F2;border:1px solid #E4DBCD;padding:6px 10px;border-radius:7px;">foto · comunidade atendida</span>
+        </div>
+        <div style="position:absolute;left:-18px;bottom:34px;background:#241F1A;color:#fff;border-radius:14px;padding:18px 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,0.5);max-width:240px;">
+          <div style="display:flex;align-items:baseline;gap:6px;">
+            <span data-count="5.8" data-decimals="1" style="font-family:'Newsreader',serif;font-size:46px;font-weight:600;line-height:1;color:#E8A07A;">5,8</span>
+            <span style="font-size:15px;font-weight:600;color:#E8A07A;">milhões</span>
+          </div>
+          <p style="margin:8px 0 0;font-size:13.5px;color:#C9C0B4;line-height:1.4;">de famílias brasileiras vivem sem moradia adequada. <span style="font-family:'Spline Sans Mono',monospace;color:#E8A07A;font-size:11px;">[EXEMPLO]</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- disclaimer strip -->
+    <div style="max-width:1180px;margin:0 auto;padding:0 24px clamp(28px,4vw,44px);">
+      <div data-reveal style="opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;display:flex;align-items:center;gap:11px;font-size:13.5px;color:#6B6356;background:#F4ECDF;border:1px solid #E8DCC9;border-radius:10px;padding:12px 16px;">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E4E2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span><strong style="color:#2A2520;">Aviso:</strong> todos os dados, estatísticas e depoimentos desta página são <strong>ilustrativos</strong>, criados para fins de um projeto escolar. <em>Não são fontes oficiais.</em></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- O PROBLEMA (dark) -->
+  <section id="problema" style="scroll-margin-top:80px;background:#241F1A;color:#F3ECE0;">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(64px,8vw,104px) 24px;">
+      <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;">
+        <span style="font-family:'Spline Sans Mono',monospace;font-size:12.5px;letter-spacing:0.16em;text-transform:uppercase;color:#E8A07A;">01 — O problema</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(32px,4.6vw,52px);line-height:1.08;letter-spacing:-0.02em;margin:16px 0 0;max-width:16em;">Viver numa casa precária adoece — e isso acontece ao lado da gente.</h2>
+        <p style="font-size:clamp(16px,1.8vw,18.5px);color:#BDB3A4;max-width:42em;margin:20px 0 0;">Umidade, mofo, falta de ventilação e de saneamento não são apenas desconforto: são causa direta de doenças respiratórias, infecções e afastamento escolar. A moradia inadequada é um problema de saúde pública silencioso.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:48px;">
+        <div data-reveal data-reveal-delay="0" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:#2F2922;border:1px solid #3D362D;border-radius:16px;padding:28px;">
+          <div style="display:flex;align-items:baseline;gap:6px;"><span data-count="33" style="font-family:'Newsreader',serif;font-size:54px;font-weight:600;color:#E8A07A;line-height:1;">33</span><span style="font-size:24px;font-weight:600;color:#E8A07A;">%</span></div>
+          <p style="margin:14px 0 0;font-size:15px;color:#CFC6B8;">da população urbana vive em assentamentos precários ou moradias inadequadas. <span style="font-family:'Spline Sans Mono',monospace;color:#8A8073;font-size:11px;">[EXEMPLO]</span></p>
+        </div>
+        <div data-reveal data-reveal-delay="120" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:#2F2922;border:1px solid #3D362D;border-radius:16px;padding:28px;">
+          <div style="display:flex;align-items:baseline;gap:6px;"><span data-count="5.8" data-decimals="1" style="font-family:'Newsreader',serif;font-size:54px;font-weight:600;color:#E8A07A;line-height:1;">5,8</span><span style="font-size:20px;font-weight:600;color:#E8A07A;">mi</span></div>
+          <p style="margin:14px 0 0;font-size:15px;color:#CFC6B8;">de moradias compõem o déficit habitacional estimado no país. <span style="font-family:'Spline Sans Mono',monospace;color:#8A8073;font-size:11px;">[EXEMPLO]</span></p>
+        </div>
+        <div data-reveal data-reveal-delay="240" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:#2F2922;border:1px solid #3D362D;border-radius:16px;padding:28px;">
+          <div style="display:flex;align-items:baseline;gap:6px;"><span data-count="25" style="font-family:'Newsreader',serif;font-size:54px;font-weight:600;color:#E8A07A;line-height:1;">25</span><span style="font-size:24px;font-weight:600;color:#E8A07A;">%</span></div>
+          <p style="margin:14px 0 0;font-size:15px;color:#CFC6B8;">das internações infantis por doenças respiratórias estão ligadas a umidade e mofo em casa. <span style="font-family:'Spline Sans Mono',monospace;color:#8A8073;font-size:11px;">[EXEMPLO]</span></p>
+        </div>
+      </div>
+
+      <!-- depoimento -->
+      <figure data-reveal style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;margin:44px 0 0;border-left:3px solid #C0633D;padding:6px 0 6px 26px;max-width:46em;">
+        <blockquote style="margin:0;font-family:'Newsreader',serif;font-style:italic;font-size:clamp(20px,2.4vw,27px);line-height:1.4;color:#F3ECE0;">“No inverno a parede do quarto fica encharcada. Minha filha vive com tosse e já perdeu aula várias vezes por causa disso.”</blockquote>
+        <figcaption style="margin-top:16px;font-size:14px;color:#9E978A;">— Depoimento ilustrativo de moradora atendida <span style="font-family:'Spline Sans Mono',monospace;font-size:11px;color:#7A7062;">[EXEMPLO]</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- NOSSA SOLUÇÃO -->
+  <section id="solucao" style="scroll-margin-top:80px;">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(64px,8vw,104px) 24px;">
+      <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;max-width:44em;">
+        <span style="font-family:'Spline Sans Mono',monospace;font-size:12.5px;letter-spacing:0.16em;text-transform:uppercase;color:#9E4E2E;">02 — Nossa solução</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(32px,4.6vw,52px);line-height:1.08;letter-spacing:-0.02em;margin:16px 0 0;color:#241F1A;">Transformar moradias não exige milagre. Exige organização da comunidade.</h2>
+        <p style="font-size:clamp(16px,1.8vw,18.5px);color:#5C544A;margin:20px 0 0;">O Moradia Digna atua em quatro frentes simples e exequíveis, mobilizando vizinhos, escolas, comércio local e voluntários para reformar o essencial: o que torna a casa segura e saudável.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:48px;">
+        <article data-reveal data-reveal-delay="0" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:#fff;border:1px solid #ECE3D4;border-radius:16px;padding:28px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+          <span aria-hidden="true" style="display:inline-flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:12px;background:#F4E4D8;color:#9E4E2E;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h.86c.85 0 1.65.34 2.25.93l1.25 1.25"/></svg></span>
+          <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:22px;margin:18px 0 8px;color:#241F1A;">Mutirões de reforma</h3>
+          <p style="font-size:15px;color:#5C544A;margin:0;">Vizinhos e voluntários se unem para resolver o essencial: telhado, ventilação, combate à umidade e instalações seguras.</p>
+        </article>
+        <article data-reveal data-reveal-delay="120" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:#fff;border:1px solid #ECE3D4;border-radius:16px;padding:28px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+          <span aria-hidden="true" style="display:inline-flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:12px;background:#E3EFE7;color:#2F5E44;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:22px;margin:18px 0 8px;color:#241F1A;">Parcerias locais</h3>
+          <p style="font-size:15px;color:#5C544A;margin:0;">Comércio do bairro doa materiais e universidades cedem orientação técnica de engenharia e arquitetura.</p>
+        </article>
+        <article data-reveal data-reveal-delay="240" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:#fff;border:1px solid #ECE3D4;border-radius:16px;padding:28px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+          <span aria-hidden="true" style="display:inline-flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:12px;background:#F4E4D8;color:#9E4E2E;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:22px;margin:18px 0 8px;color:#241F1A;">Educação construtiva</h3>
+          <p style="font-size:15px;color:#5C544A;margin:0;">Oficinas ensinam construção segura, controle de umidade e manutenção — para que cada família mantenha a melhoria.</p>
+        </article>
+        <article data-reveal data-reveal-delay="360" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:#fff;border:1px solid #ECE3D4;border-radius:16px;padding:28px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+          <span aria-hidden="true" style="display:inline-flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:12px;background:#E3EFE7;color:#2F5E44;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+          <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:22px;margin:18px 0 8px;color:#241F1A;">Foco em saúde</h3>
+          <p style="font-size:15px;color:#5C544A;margin:0;">Prioridade para o que afeta a saúde: saneamento básico, água limpa e ambientes secos e ventilados.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETAPAS -->
+  <section id="etapas" style="scroll-margin-top:80px;background:#F2ECE2;border-top:1px solid #E8DFD0;border-bottom:1px solid #E8DFD0;">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(64px,8vw,104px) 24px;">
+      <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;max-width:40em;">
+        <span style="font-family:'Spline Sans Mono',monospace;font-size:12.5px;letter-spacing:0.16em;text-transform:uppercase;color:#9E4E2E;">03 — Como funciona</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(32px,4.6vw,52px);line-height:1.08;letter-spacing:-0.02em;margin:16px 0 0;color:#241F1A;">Quatro passos, do mapa à manutenção.</h2>
+      </div>
+
+      <ol style="list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;">
+        <li data-reveal data-reveal-delay="0" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <span style="font-family:'Newsreader',serif;font-size:40px;font-weight:600;color:#D8CBB8;line-height:1;">01</span>
+            <span aria-hidden="true" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:11px;background:#fff;border:1px solid #E4DBCD;color:#C0633D;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          </div>
+          <h3 style="font-size:18px;font-weight:700;margin:0 0 6px;color:#241F1A;">Mapeamento</h3>
+          <p style="font-size:14.5px;color:#5C544A;margin:0;">Identificamos com a comunidade as moradias em maior risco no bairro.</p>
+        </li>
+        <li data-reveal data-reveal-delay="120" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <span style="font-family:'Newsreader',serif;font-size:40px;font-weight:600;color:#D8CBB8;line-height:1;">02</span>
+            <span aria-hidden="true" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:11px;background:#fff;border:1px solid #E4DBCD;color:#C0633D;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+          </div>
+          <h3 style="font-size:18px;font-weight:700;margin:0 0 6px;color:#241F1A;">Diagnóstico</h3>
+          <p style="font-size:14.5px;color:#5C544A;margin:0;">Visita técnica define as prioridades de cada casa e o material necessário.</p>
+        </li>
+        <li data-reveal data-reveal-delay="240" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <span style="font-family:'Newsreader',serif;font-size:40px;font-weight:600;color:#D8CBB8;line-height:1;">03</span>
+            <span aria-hidden="true" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:11px;background:#fff;border:1px solid #E4DBCD;color:#C0633D;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+          </div>
+          <h3 style="font-size:18px;font-weight:700;margin:0 0 6px;color:#241F1A;">Mutirão</h3>
+          <p style="font-size:14.5px;color:#5C544A;margin:0;">Voluntários e parceiros executam a reforma em fins de semana de trabalho conjunto.</p>
+        </li>
+        <li data-reveal data-reveal-delay="360" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <span style="font-family:'Newsreader',serif;font-size:40px;font-weight:600;color:#D8CBB8;line-height:1;">04</span>
+            <span aria-hidden="true" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:11px;background:#fff;border:1px solid #E4DBCD;color:#C0633D;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          </div>
+          <h3 style="font-size:18px;font-weight:700;margin:0 0 6px;color:#241F1A;">Acompanhamento</h3>
+          <p style="font-size:14.5px;color:#5C544A;margin:0;">Orientação contínua de manutenção mantém a casa saudável ao longo do tempo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- IMPACTO -->
+  <section id="impacto" style="scroll-margin-top:80px;">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(64px,8vw,104px) 24px;">
+      <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;max-width:42em;">
+        <span style="font-family:'Spline Sans Mono',monospace;font-size:12.5px;letter-spacing:0.16em;text-transform:uppercase;color:#2F5E44;">04 — Impacto esperado</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(32px,4.6vw,52px);line-height:1.08;letter-spacing:-0.02em;margin:16px 0 0;color:#241F1A;">Metas do primeiro ano de projeto.</h2>
+        <p style="font-size:clamp(16px,1.8vw,18.5px);color:#5C544A;margin:20px 0 0;">Números projetados como objetivos — uma estimativa do que o Moradia Digna pretende alcançar mobilizando bairro, escola e parceiros.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;margin-top:48px;">
+        <div data-reveal data-reveal-delay="0" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:linear-gradient(160deg,#2F5E44,#274F39);color:#EAF3EC;border-radius:16px;padding:30px;">
+          <span data-count="120" style="font-family:'Newsreader',serif;font-size:56px;font-weight:600;line-height:1;display:block;color:#fff;">120</span>
+          <p style="margin:12px 0 0;font-size:15px;color:#C6DCCD;">casas reformadas <span style="display:block;font-family:'Spline Sans Mono',monospace;font-size:11px;color:#9FBFAD;margin-top:4px;">meta · estimativa</span></p>
+        </div>
+        <div data-reveal data-reveal-delay="120" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:#fff;border:1px solid #ECE3D4;border-radius:16px;padding:30px;">
+          <span data-count="480" style="font-family:'Newsreader',serif;font-size:56px;font-weight:600;line-height:1;display:block;color:#C0633D;">480</span>
+          <p style="margin:12px 0 0;font-size:15px;color:#5C544A;">pessoas beneficiadas <span style="display:block;font-family:'Spline Sans Mono',monospace;font-size:11px;color:#A99C88;margin-top:4px;">meta · estimativa</span></p>
+        </div>
+        <div data-reveal data-reveal-delay="240" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:#fff;border:1px solid #ECE3D4;border-radius:16px;padding:30px;">
+          <span data-count="8" style="font-family:'Newsreader',serif;font-size:56px;font-weight:600;line-height:1;display:block;color:#C0633D;">8</span>
+          <p style="margin:12px 0 0;font-size:15px;color:#5C544A;">bairros atendidos <span style="display:block;font-family:'Spline Sans Mono',monospace;font-size:11px;color:#A99C88;margin-top:4px;">meta · estimativa</span></p>
+        </div>
+        <div data-reveal data-reveal-delay="360" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:#fff;border:1px solid #ECE3D4;border-radius:16px;padding:30px;">
+          <div style="display:flex;align-items:baseline;gap:4px;"><span data-count="30" style="font-family:'Newsreader',serif;font-size:56px;font-weight:600;line-height:1;color:#C0633D;">30</span><span style="font-size:26px;font-weight:600;color:#C0633D;">%</span></div>
+          <p style="margin:12px 0 0;font-size:15px;color:#5C544A;">menos problemas respiratórios nas famílias atendidas <span style="display:block;font-family:'Spline Sans Mono',monospace;font-size:11px;color:#A99C88;margin-top:4px;">redução estimada</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTATO -->
+  <section id="contato" style="scroll-margin-top:80px;background:#241F1A;color:#F3ECE0;">
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(64px,8vw,104px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(36px,5vw,72px);align-items:center;">
+      <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;">
+        <span style="font-family:'Spline Sans Mono',monospace;font-size:12.5px;letter-spacing:0.16em;text-transform:uppercase;color:#E8A07A;">05 — Quer saber mais?</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4.4vw,50px);line-height:1.08;letter-spacing:-0.02em;margin:16px 0 0;">Uma casa de cada vez, um bairro inteiro transformado.</h2>
+        <p style="font-size:17px;color:#BDB3A4;margin:20px 0 0;max-width:34em;">Fale com a equipe do projeto, proponha uma parceria ou traga sua dúvida. Adoraríamos contar com você nessa causa.</p>
+        <a href="mailto:contato@moradiadigna.exemplo" style="display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:17px;font-weight:600;color:#E8A07A;border-bottom:1.5px solid #E8A07A;padding-bottom:3px;">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          contato@moradiadigna.exemplo
+        </a>
+      </div>
+
+      <div data-reveal data-reveal-delay="120" style="opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;background:#2F2922;border:1px solid #3D362D;border-radius:18px;padding:clamp(26px,3vw,38px);">
+        <span aria-hidden="true" style="display:inline-flex;width:54px;height:54px;align-items:center;justify-content:center;border-radius:14px;background:#3A332B;color:#E8A07A;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+        <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:27px;margin:18px 0 8px;color:#fff;">Avalie sua moradia em 2 minutos</h3>
+        <p style="color:#BDB3A4;font-size:15.5px;margin:0;line-height:1.55;">Responda ao questionário e veja na hora o nível da sua moradia — <span style="color:#7FBF96;font-weight:600;">verde</span>, <span style="color:#E7C56B;font-weight:600;">amarelo</span> ou <span style="color:#E89B86;font-weight:600;">vermelho</span> — com os pontos de atenção prioritários.</p>
+        <button type="button" onClick="{{ goForm }}" style="margin-top:24px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:16px;border:none;border-radius:11px;background:#C0633D;color:#fff;font-weight:700;font-size:16.5px;cursor:pointer;font-family:inherit;" style-hover="background:#D27049;">
+          Iniciar diagnóstico
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <div style="display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#9E978A;"><span style="width:9px;height:9px;border-radius:50%;background:#2F8A57;"></span>Digna</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#9E978A;"><span style="width:9px;height:9px;border-radius:50%;background:#D69A2B;"></span>Atenção</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#9E978A;"><span style="width:9px;height:9px;border-radius:50%;background:#C04A3D;"></span>Precária</span>
+        </div>
+        <p style="margin:18px 0 0;font-family:'Spline Sans Mono',monospace;font-size:11.5px;color:#8A8073;text-align:center;">Diagnóstico ilustrativo — projeto escolar. [EXEMPLO]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#1C1814;color:#9E978A;">
+    <div style="max-width:1180px;margin:0 auto;padding:48px 24px;display:flex;flex-direction:column;gap:24px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+        <a href="#topo" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#F3ECE0;">
+          <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#C0633D;color:#fff;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
+          Moradia Digna
+        </a>
+        <nav aria-label="Rodapé" style="display:flex;gap:18px;flex-wrap:wrap;font-size:14px;">
+          <a href="#problema" style="color:#9E978A;" style-hover="color:#E8A07A;">O problema</a>
+          <a href="#solucao" style="color:#9E978A;" style-hover="color:#E8A07A;">Solução</a>
+          <a href="#etapas" style="color:#9E978A;" style-hover="color:#E8A07A;">Etapas</a>
+          <a href="#impacto" style="color:#9E978A;" style-hover="color:#E8A07A;">Impacto</a>
+        </nav>
+      </div>
+      <div style="height:1px;background:#332C25;"></div>
+      <p style="margin:0;font-size:13px;line-height:1.6;max-width:60em;">
+        <strong style="color:#C9C0B4;">Moradia Digna · Projeto escolar 2026.</strong> Todos os dados estatísticos, metas, depoimentos e contatos apresentados nesta página são <strong style="color:#C9C0B4;">ilustrativos e fictícios</strong>, criados exclusivamente para fins didáticos deste projeto escolar. Não constituem fontes oficiais nem devem ser citados como dados reais.
+      </p>
+    </div>
+  </footer>
+
+</main>
+</sc-if>
+
+<sc-if value="{{ showForm }}">
+<div style="min-height:100vh;background:#FAF7F2;">
+  <div style="position:sticky;top:0;z-index:40;background:rgba(250,247,242,0.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #E8DFD0;">
+    <div style="max-width:780px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <button type="button" onClick="{{ goHome }}" style="display:inline-flex;align-items:center;gap:8px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:600;color:#5C544A;padding:7px 10px;border-radius:8px;" style-hover="color:#241F1A;background:#F0E8DB;">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Voltar ao início
+      </button>
+      <span style="display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:#241F1A;">
+        <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#C0633D;color:#fff;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
+        Diagnóstico da moradia
+      </span>
+    </div>
+  </div>
+
+  <form onSubmit="{{ onSubmit }}" style="max-width:780px;margin:0 auto;padding:clamp(34px,5vw,56px) 24px 72px;">
+    <div style="font-family:'Spline Sans Mono',monospace;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;color:#9E4E2E;margin-bottom:10px;">Questionário</div>
+    <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 14px;color:#241F1A;">Conte como é a sua moradia</h1>
+    <p style="font-size:16px;color:#5C544A;margin:0;max-width:46em;">Ao final, mostramos o nível da sua moradia — verde, amarelo ou vermelho — e os pontos de atenção. Responda o que souber; campos podem ficar em branco.</p>
+    <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#6B6356;background:#F4ECDF;border:1px solid #E8DCC9;border-radius:10px;padding:11px 14px;margin:20px 0 36px;">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E4E2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>Diagnóstico ilustrativo, para fins do projeto escolar — não substitui avaliação técnica oficial. <strong>[EXEMPLO]</strong></span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:22px;">
+
+      <section style="background:#fff;border:1px solid #ECE3D4;border-radius:18px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:24px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+        <div><span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#9E4E2E;">01</span><h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:23px;margin:4px 0 0;color:#241F1A;">A residência</h2></div>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Sua residência é:</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="tipo" value="casa" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Casa</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="tipo" value="apto" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Apartamento</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="tipo" value="outro" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Outro</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">A residência é:</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="propriedade" value="propria" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Própria</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="propriedade" value="alugada" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Alugada</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="propriedade" value="cedida" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Cedida</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="propriedade" value="ocupacao" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Ocupação irregular</label>
+        </div></fieldset>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;">
+          <label style="display:flex;flex-direction:column;gap:8px;"><span style="font-weight:600;font-size:15.5px;color:#241F1A;">Cômodos no total</span><input type="number" min="0" name="comodos" placeholder="0" style="border:1px solid #E4DBCD;border-radius:10px;padding:11px 14px;font-size:15px;font-family:inherit;background:#FAF7F2;max-width:130px;"></label>
+          <label style="display:flex;flex-direction:column;gap:8px;"><span style="font-weight:600;font-size:15.5px;color:#241F1A;">Quartos para dormir</span><input type="number" min="0" name="quartos" placeholder="0" style="border:1px solid #E4DBCD;border-radius:10px;padding:11px 14px;font-size:15px;font-family:inherit;background:#FAF7F2;max-width:130px;"></label>
+          <label style="display:flex;flex-direction:column;gap:8px;"><span style="font-weight:600;font-size:15.5px;color:#241F1A;">Pessoas na casa</span><input type="number" min="0" name="pessoas" placeholder="0" style="border:1px solid #E4DBCD;border-radius:10px;padding:11px 14px;font-size:15px;font-family:inherit;background:#FAF7F2;max-width:130px;"></label>
+        </div>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Quantos banheiros existem?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="banheiros" value="nenhum" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Nenhum</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="banheiros" value="1" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">1</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="banheiros" value="2" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">2</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="banheiros" value="3mais" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">3 ou mais</label>
+        </div></fieldset>
+      </section>
+
+      <section style="background:#fff;border:1px solid #ECE3D4;border-radius:18px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:24px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+        <div><span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#9E4E2E;">02</span><h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:23px;margin:4px 0 0;color:#241F1A;">Infraestrutura e saneamento</h2></div>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Possui acesso à água encanada?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="agua" value="sim" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sim</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="agua" value="nao" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">O esgoto é:</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="esgoto" value="rede" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Rede pública</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="esgoto" value="fossa" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Fossa séptica</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="esgoto" value="ceu" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Céu aberto</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">A coleta de lixo ocorre regularmente?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="lixo" value="sim" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sim</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="lixo" value="nao" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">A rua em frente é:</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="rua" value="pav" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Pavimentada</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="rua" value="nao_pav" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não pavimentada</label>
+        </div></fieldset>
+      </section>
+
+      <section style="background:#fff;border:1px solid #ECE3D4;border-radius:18px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:24px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+        <div><span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#9E4E2E;">03</span><h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:23px;margin:4px 0 0;color:#241F1A;">Localização</h2></div>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">A residência está em:</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="zona" value="urbana" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Área urbana</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="zona" value="rural" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Área rural</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Existe escola a menos de 2 km?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="escola" value="sim" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sim</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="escola" value="nao" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Existe unidade de saúde a menos de 5 km?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="saude" value="sim" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sim</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="saude" value="nao" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Há transporte público próximo?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="transporte" value="sim" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sim</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="transporte" value="nao" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não</label>
+        </div></fieldset>
+      </section>
+
+      <section style="background:#fff;border:1px solid #ECE3D4;border-radius:18px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:24px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+        <div><span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#9E4E2E;">04</span><h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:23px;margin:4px 0 0;color:#241F1A;">Trabalho e renda</h2></div>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;">
+          <label style="display:flex;flex-direction:column;gap:8px;"><span style="font-weight:600;font-size:15.5px;color:#241F1A;">Pessoas que trabalham</span><input type="number" min="0" name="trabalham" placeholder="0" style="border:1px solid #E4DBCD;border-radius:10px;padding:11px 14px;font-size:15px;font-family:inherit;background:#FAF7F2;max-width:150px;"></label>
+          <label style="display:flex;flex-direction:column;gap:8px;"><span style="font-weight:600;font-size:15.5px;color:#241F1A;">Com carteira assinada</span><input type="number" min="0" name="carteira" placeholder="0" style="border:1px solid #E4DBCD;border-radius:10px;padding:11px 14px;font-size:15px;font-family:inherit;background:#FAF7F2;max-width:150px;"></label>
+        </div>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">A família recebe algum benefício social?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="beneficio" value="bolsa" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Bolsa Família</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="beneficio" value="bpc" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">BPC</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="beneficio" value="outro" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Outro</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="beneficio" value="nenhum" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Nenhum</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Renda mensal total da família:</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="renda" value="ate1" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Até 1 salário mínimo</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="renda" value="1a2" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">1 a 2 salários</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="renda" value="2a5" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">2 a 5 salários</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="renda" value="mais5" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Mais de 5 salários</label>
+        </div></fieldset>
+      </section>
+
+      <section style="background:#fff;border:1px solid #ECE3D4;border-radius:18px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:20px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+        <div><span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#9E4E2E;">05</span><h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:23px;margin:4px 0 0;color:#241F1A;">Bens e acesso</h2></div>
+        <p style="font-weight:600;font-size:15.5px;color:#241F1A;margin:0;">A família possui:</p>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #F0E8DB;padding:10px 0;"><span style="font-size:15px;color:#3A342C;">Geladeira</span><div style="display:flex;gap:8px;"><label style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14px;color:#3A342C;"><input type="radio" name="geladeira" value="sim" style="accent-color:#C0633D;width:14px;height:14px;margin:0;">Sim</label><label style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14px;color:#3A342C;"><input type="radio" name="geladeira" value="nao" style="accent-color:#C0633D;width:14px;height:14px;margin:0;">Não</label></div></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #F0E8DB;padding:10px 0;"><span style="font-size:15px;color:#3A342C;">Máquina de lavar</span><div style="display:flex;gap:8px;"><label style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14px;color:#3A342C;"><input type="radio" name="lavar" value="sim" style="accent-color:#C0633D;width:14px;height:14px;margin:0;">Sim</label><label style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14px;color:#3A342C;"><input type="radio" name="lavar" value="nao" style="accent-color:#C0633D;width:14px;height:14px;margin:0;">Não</label></div></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #F0E8DB;padding:10px 0;"><span style="font-size:15px;color:#3A342C;">Internet</span><div style="display:flex;gap:8px;"><label style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14px;color:#3A342C;"><input type="radio" name="internet" value="sim" style="accent-color:#C0633D;width:14px;height:14px;margin:0;">Sim</label><label style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14px;color:#3A342C;"><input type="radio" name="internet" value="nao" style="accent-color:#C0633D;width:14px;height:14px;margin:0;">Não</label></div></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #F0E8DB;padding:10px 0;"><span style="font-size:15px;color:#3A342C;">Computador</span><div style="display:flex;gap:8px;"><label style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14px;color:#3A342C;"><input type="radio" name="computador" value="sim" style="accent-color:#C0633D;width:14px;height:14px;margin:0;">Sim</label><label style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14px;color:#3A342C;"><input type="radio" name="computador" value="nao" style="accent-color:#C0633D;width:14px;height:14px;margin:0;">Não</label></div></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;"><span style="font-size:15px;color:#3A342C;">Automóvel</span><div style="display:flex;gap:8px;"><label style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14px;color:#3A342C;"><input type="radio" name="automovel" value="sim" style="accent-color:#C0633D;width:14px;height:14px;margin:0;">Sim</label><label style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14px;color:#3A342C;"><input type="radio" name="automovel" value="nao" style="accent-color:#C0633D;width:14px;height:14px;margin:0;">Não</label></div></div>
+        </div>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Algum morador deixou de estudar ou trabalhar por falta de recursos nos últimos 12 meses?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="deixou" value="sim" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sim</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="deixou" value="nao" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não</label>
+        </div></fieldset>
+      </section>
+
+      <section style="background:#fff;border:1px solid #ECE3D4;border-radius:18px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:24px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+        <div><span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#9E4E2E;">06</span><h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:23px;margin:4px 0 0;color:#241F1A;">Segurança alimentar</h2></div>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Nos últimos 3 meses, faltou comida por falta de dinheiro?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="faltou_comida" value="nunca" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Nunca</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="faltou_comida" value="asvezes" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Às vezes</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="faltou_comida" value="freq" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Frequentemente</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Algum morador precisou reduzir refeições por falta de recursos?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="reduziu_refeicoes" value="sim" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sim</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="reduziu_refeicoes" value="nao" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não</label>
+        </div></fieldset>
+      </section>
+
+      <section style="background:#fff;border:1px solid #ECE3D4;border-radius:18px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:24px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+        <div><span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#9E4E2E;">07</span><h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:23px;margin:4px 0 0;color:#241F1A;">Educação</h2></div>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Maior escolaridade do responsável pela família:</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="escolaridade" value="nao_estudou" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não estudou</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="escolaridade" value="fund_inc" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Fundamental incompleto</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="escolaridade" value="fund_comp" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Fundamental completo</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="escolaridade" value="medio" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Médio completo</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="escolaridade" value="superior" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Superior completo</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Há crianças ou adolescentes em idade escolar fora da escola?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="criancas_fora" value="sim" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sim</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="criancas_fora" value="nao" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não</label>
+        </div></fieldset>
+      </section>
+
+      <section style="background:#fff;border:1px solid #ECE3D4;border-radius:18px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:24px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+        <div><span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#9E4E2E;">08</span><h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:23px;margin:4px 0 0;color:#241F1A;">Saúde</h2></div>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Algum morador possui deficiência ou necessidade especial?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="deficiencia" value="sim" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sim</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="deficiencia" value="nao" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Quando alguém adoece, a família consegue atendimento médico com facilidade?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="atendimento" value="sempre" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sempre</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="atendimento" value="asvezes" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Às vezes</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="atendimento" value="raro" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Raramente</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="atendimento" value="nunca" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Nunca</label>
+        </div></fieldset>
+      </section>
+
+      <section style="background:#fff;border:1px solid #ECE3D4;border-radius:18px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:24px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+        <div><span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#9E4E2E;">09</span><h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:23px;margin:4px 0 0;color:#241F1A;">Condições da moradia</h2></div>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Material predominante das paredes:</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="paredes" value="alvenaria" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Alvenaria</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="paredes" value="madeira" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Madeira</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="paredes" value="reaproveitado" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Material reaproveitado</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="paredes" value="outro" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Outro</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">A residência apresenta infiltrações, goteiras ou mofo?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="mofo" value="sim" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sim</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="mofo" value="nao" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Não</label>
+        </div></fieldset>
+      </section>
+
+      <section style="background:#fff;border:1px solid #ECE3D4;border-radius:18px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:24px;box-shadow:0 1px 3px rgba(60,40,20,0.04);">
+        <div><span style="font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#9E4E2E;">10</span><h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:23px;margin:4px 0 0;color:#241F1A;">Segurança e comunidade</h2></div>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Os moradores se sentem seguros na região?</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="seguranca" value="sempre" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Sempre</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="seguranca" value="maioria" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Na maioria das vezes</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="seguranca" value="raro" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Raramente</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="seguranca" value="nunca" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Nunca</label>
+        </div></fieldset>
+        <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;"><legend style="font-weight:600;font-size:15.5px;color:#241F1A;padding:0;">Frequência de interrupções de serviços básicos (água, energia ou internet):</legend><div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="interrupcoes" value="nunca" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Nunca</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="interrupcoes" value="raro" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Raramente</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="interrupcoes" value="freq" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Frequentemente</label>
+          <label style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #E4DBCD;border-radius:999px;background:#FAF7F2;cursor:pointer;font-size:14.5px;color:#3A342C;"><input type="radio" name="interrupcoes" value="muito" style="accent-color:#C0633D;width:15px;height:15px;margin:0;flex:none;">Muito frequentemente</label>
+        </div></fieldset>
+      </section>
+
+    </div>
+
+    <button type="submit" style="margin-top:32px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px;border:none;border-radius:12px;background:#C0633D;color:#fff;font-weight:700;font-size:17px;cursor:pointer;font-family:inherit;box-shadow:0 12px 30px -12px rgba(192,99,61,0.8);" style-hover="background:#9E4E2E;">
+      Ver o nível da minha moradia
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+  </form>
+</div>
+</sc-if>
+
+<sc-if value="{{ showResult }}">
+<div style="min-height:100vh;background:#FAF7F2;">
+  <div style="position:sticky;top:0;z-index:40;background:rgba(250,247,242,0.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #E8DFD0;">
+    <div style="max-width:720px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <button type="button" onClick="{{ goHome }}" style="display:inline-flex;align-items:center;gap:8px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:600;color:#5C544A;padding:7px 10px;border-radius:8px;" style-hover="color:#241F1A;background:#F0E8DB;">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Voltar ao início
+      </button>
+      <span style="display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:#241F1A;">
+        <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#C0633D;color:#fff;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
+        Resultado
+      </span>
+    </div>
+  </div>
+
+  <div style="max-width:720px;margin:0 auto;padding:clamp(34px,5vw,56px) 24px 72px;">
+    <div style="font-family:'Spline Sans Mono',monospace;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;color:#9E4E2E;margin-bottom:10px;">Resultado do diagnóstico</div>
+    <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 24px;color:#241F1A;">O nível da sua moradia</h1>
+
+    <div style="border-radius:20px;padding:clamp(26px,4vw,38px);background:{{ resultSoft }};border:1px solid {{ resultColor }};">
+      <div style="display:inline-flex;align-items:center;gap:10px;font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:{{ resultColor }};">
+        <span style="width:11px;height:11px;border-radius:50%;background:{{ resultColor }};display:inline-block;"></span>
+        Nível {{ resultZone }}
+      </div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px;">
+        <h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:clamp(34px,7vw,54px);line-height:1;margin:0;color:{{ resultColor }};">{{ resultLabel }}</h2>
+        <div style="font-family:'Newsreader',serif;color:{{ resultColor }};line-height:1;"><span data-result-score style="font-size:50px;font-weight:600;">0</span><span style="font-size:24px;opacity:0.65;">/100</span></div>
+      </div>
+      <p style="margin:18px 0 0;font-size:16px;line-height:1.6;color:#3A342C;">{{ resultMessage }}</p>
+    </div>
+
+    <div style="margin-top:30px;">
+      <div style="position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,#A8362B 0%,#D69A2B 50%,#2F8A57 100%);">
+        <div data-gauge-marker style="position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #241F1A;box-shadow:0 2px 8px rgba(0,0,0,0.25);transition:left 0.9s cubic-bezier(.2,.7,.2,1);"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:11px;font-size:12.5px;font-family:'Spline Sans Mono',monospace;color:#8A7E6C;">
+        <span>Precária</span><span>Atenção</span><span>Digna</span>
+      </div>
+    </div>
+
+    <sc-if value="{{ hasIssues }}">
+    <div style="margin-top:38px;">
+      <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:22px;margin:0 0 16px;color:#241F1A;">Pontos de atenção prioritários</h3>
+      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;">
+        <sc-for list="{{ resultIssues }}" as="issue" hint-placeholder-count="3">
+          <li style="display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #ECE3D4;border-radius:12px;padding:14px 16px;font-size:15px;color:#3A342C;">
+            <span aria-hidden="true" style="flex:none;display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:9px;background:#F8E2DE;color:#A8362B;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+            {{ issue }}
+          </li>
+        </sc-for>
+      </ul>
+    </div>
+    </sc-if>
+
+    <div style="margin-top:36px;background:#F2ECE2;border:1px solid #E8DFD0;border-radius:16px;padding:24px;">
+      <p style="margin:0;font-size:15.5px;color:#3A342C;line-height:1.55;">Moradias nos níveis <strong style="color:#9C6B0E;">atenção</strong> e <strong style="color:#A8362B;">vermelho</strong> são prioridade para os mutirões do projeto <strong>Moradia Digna</strong>. Toda casa pode melhorar — começa com o diagnóstico.</p>
+    </div>
+
+    <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;">
+      <button type="button" onClick="{{ goForm }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:11px;background:transparent;border:1.5px solid #D8CBB8;color:#241F1A;font-weight:600;font-size:15.5px;cursor:pointer;font-family:inherit;" style-hover="border-color:#241F1A;background:#fff;">Refazer diagnóstico</button>
+      <button type="button" onClick="{{ goHome }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:11px;background:#241F1A;color:#fff;border:none;font-weight:600;font-size:15.5px;cursor:pointer;font-family:inherit;" style-hover="background:#C0633D;">Voltar ao início</button>
+    </div>
+
+    <p style="margin:26px 0 0;font-family:'Spline Sans Mono',monospace;font-size:11.5px;color:#8A8073;line-height:1.6;">Resultado ilustrativo gerado para fins do projeto escolar Moradia Digna. A pontuação é uma estimativa didática e não substitui avaliação técnica oficial. <strong>[EXEMPLO]</strong></p>
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { view: 'home', result: null };
+
+  componentDidUpdate(prevProps, prevState){
+    if(this.state.view === 'result' && prevState.view !== 'result' && this.state.result){
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const score = this.state.result.score;
+      const marker = document.querySelector('[data-gauge-marker]');
+      const sEl = document.querySelector('[data-result-score]');
+      if(reduce){
+        if(marker) marker.style.left = score + '%';
+        if(sEl) sEl.textContent = String(score);
+        return;
+      }
+      if(marker) setTimeout(() => { marker.style.left = score + '%'; }, 60);
+      if(sEl){
+        const dur = 1100, start = performance.now();
+        const tick = (now) => {
+          let p = Math.min(1, (now - start) / dur);
+          p = 1 - Math.pow(1 - p, 3);
+          sEl.textContent = String(Math.round(score * p));
+          if(p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        setTimeout(() => { if(sEl.textContent === '0' || sEl.textContent === '') sEl.textContent = String(score); }, 1300);
+      }
+    }
+    if(this.state.view === 'home'){ this.initHomeAnims(); }
+  }
+
+  computeResult(fd){
+    const g = (k) => fd.get(k);
+    let pen = 0; const issues = [];
+    const add = (p, label) => { pen += p; if(label) issues.push(label); };
+    if(g('agua') === 'nao') add(14, 'Sem água encanada');
+    const esg = g('esgoto'); if(esg === 'ceu') add(16, 'Esgoto a céu aberto'); else if(esg === 'fossa') add(6);
+    if(g('lixo') === 'nao') add(10, 'Sem coleta de lixo regular');
+    if(g('banheiros') === 'nenhum') add(16, 'Sem banheiro na residência'); else if(g('banheiros') === '1') add(2);
+    if(g('rua') === 'nao_pav') add(3);
+    if(g('mofo') === 'sim') add(18, 'Infiltrações, goteiras ou mofo');
+    const par = g('paredes'); if(par === 'reaproveitado') add(16, 'Paredes de material reaproveitado'); else if(par === 'outro') add(10, 'Paredes de material precário'); else if(par === 'madeira') add(8);
+    if(g('propriedade') === 'ocupacao') add(8, 'Ocupação irregular do imóvel');
+    const intr = g('interrupcoes'); if(intr === 'muito') add(8, 'Serviços básicos muito instáveis'); else if(intr === 'freq') add(5); else if(intr === 'raro') add(2);
+    if(g('transporte') === 'nao') add(3);
+    if(g('escola') === 'nao') add(3);
+    if(g('saude') === 'nao') add(4, 'Unidade de saúde distante');
+    const renda = g('renda'); if(renda === 'ate1') add(10, 'Renda de até 1 salário mínimo'); else if(renda === '1a2') add(5); else if(renda === '2a5') add(1);
+    const fome = g('faltou_comida'); if(fome === 'freq') add(12, 'Insegurança alimentar frequente'); else if(fome === 'asvezes') add(6, 'Já faltou comida por falta de dinheiro');
+    if(g('reduziu_refeicoes') === 'sim') add(6);
+    if(g('criancas_fora') === 'sim') add(6, 'Crianças/adolescentes fora da escola');
+    const med = g('atendimento'); if(med === 'nunca') add(6, 'Sem acesso a atendimento médico'); else if(med === 'raro') add(4); else if(med === 'asvezes') add(2);
+    if(g('deixou') === 'sim') add(5);
+    const seg = g('seguranca'); if(seg === 'nunca') add(6, 'Sensação de insegurança na região'); else if(seg === 'raro') add(4); else if(seg === 'maioria') add(1);
+    if(g('geladeira') === 'nao') add(4, 'Sem geladeira');
+    if(g('internet') === 'nao') add(2);
+    if(g('computador') === 'nao') add(1);
+    const pessoas = parseInt(g('pessoas') || '0', 10);
+    const quartos = parseInt(g('quartos') || '0', 10);
+    if(quartos === 0 && pessoas > 0) add(6, 'Sem cômodo específico para dormir');
+    else if(quartos > 0 && pessoas / quartos > 3) add(8, 'Superlotação (mais de 3 por dormitório)');
+    else if(quartos > 0 && pessoas / quartos > 2) add(4);
+
+    const score = Math.max(0, Math.min(100, 100 - pen));
+    let zone, label, color, soft, message;
+    if(score >= 70){ zone = 'verde'; label = 'Moradia digna'; color = '#2F6B47'; soft = '#E6F0E9'; message = 'As condições atendem ao essencial de segurança e salubridade. Mantenha a manutenção preventiva: controle de umidade e cuidado com as instalações.'; }
+    else if(score >= 40){ zone = 'amarelo'; label = 'Atenção'; color = '#9C6B0E'; soft = '#FBF0D6'; message = 'Há sinais de precariedade que merecem cuidado. Melhorias pontuais podem evitar riscos à saúde e à segurança da família.'; }
+    else { zone = 'vermelho'; label = 'Moradia precária'; color = '#A8362B'; soft = '#F7E3DF'; message = 'As condições indicam precariedade e risco à saúde. Esta moradia seria prioridade para mutirão e apoio do projeto Moradia Digna.'; }
+    return { score, zone, label, color, soft, message, issues: issues.slice(0, 6) };
+  }
+
+  componentDidMount(){
+    this.initHomeAnims();
+    setTimeout(() => this.initHomeAnims(), 80);
+    setTimeout(() => this.initHomeAnims(), 450);
+    // throttle fallback: if requestAnimationFrame never fires (backgrounded tab / headless capture),
+    // transitions can't advance — force everything to its final visible state.
+    let rafOk = false;
+    requestAnimationFrame(() => { rafOk = true; this.initHomeAnims(); });
+    setTimeout(() => {
+      if(rafOk) return;
+      document.querySelectorAll('[data-reveal]').forEach(el => { el.style.transition = 'none'; el.style.opacity = '1'; el.style.transform = 'none'; });
+      const fmt = (v, dec) => dec > 0 ? v.toFixed(dec).replace('.', ',') : Math.round(v).toLocaleString('pt-BR');
+      document.querySelectorAll('[data-count]').forEach(el => { el.textContent = fmt(parseFloat(el.getAttribute('data-count')), parseInt(el.getAttribute('data-decimals') || '0', 10)); });
+    }, 350);
+  }
+
+  initHomeAnims(){
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasIO = 'IntersectionObserver' in window;
+    const inView = (el) => { const r = el.getBoundingClientRect(); return r.top < (window.innerHeight || document.documentElement.clientHeight) * 0.94 && r.bottom > 0; };
+    const showReveal = (el) => { el.style.opacity = '1'; el.style.transform = 'none'; };
+    const reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]')).filter(el => el.style.opacity !== '1');
+    if(reveals.length){
+      if(reduce || !hasIO){ reveals.forEach(showReveal); }
+      else {
+        const io = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting){ const el = e.target; const d = parseInt(el.getAttribute('data-reveal-delay') || '0', 10); setTimeout(() => showReveal(el), d); io.unobserve(el); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        reveals.forEach(el => { if(inView(el)) showReveal(el); else io.observe(el); });
+        setTimeout(() => reveals.forEach(el => { if(el.style.opacity !== '1') showReveal(el); }), 1400);
+      }
+    }
+
+    const fmt = (v, dec) => dec > 0 ? v.toFixed(dec).replace('.', ',') : Math.round(v).toLocaleString('pt-BR');
+    const runCount = (el) => { const target = parseFloat(el.getAttribute('data-count')); const dec = parseInt(el.getAttribute('data-decimals') || '0', 10); const dur = 1500, start = performance.now(); const tick = (now) => { let p = Math.min(1, (now - start) / dur); p = 1 - Math.pow(1 - p, 3); el.textContent = fmt(target * p, dec); if(p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+    const counts = Array.prototype.slice.call(document.querySelectorAll('[data-count]')).filter(el => !el.hasAttribute('data-counted'));
+    counts.forEach(el => el.setAttribute('data-counted', '1'));
+    if(!counts.length) return;
+    if(reduce || !hasIO){ counts.forEach(el => el.textContent = fmt(parseFloat(el.getAttribute('data-count')), parseInt(el.getAttribute('data-decimals') || '0', 10))); return; }
+    const cio = new IntersectionObserver((entries) => { entries.forEach(e => { if(!e.isIntersecting) return; const el = e.target; cio.unobserve(el); runCount(el); }); }, { threshold: 0.6 });
+    counts.forEach(el => { if(inView(el)) runCount(el); else cio.observe(el); });
+  }
+  renderVals(){
+    const view = this.state.view || 'home';
+    const r = this.state.result;
+    return {
+      showHome: view === 'home',
+      showForm: view === 'form',
+      showResult: view === 'result',
+      goForm: () => { this.setState({ view: 'form' }); if(typeof window !== 'undefined') window.scrollTo(0, 0); },
+      goHome: () => { this.setState({ view: 'home' }); if(typeof window !== 'undefined') window.scrollTo(0, 0); },
+      onSubmit: (e) => { e.preventDefault(); const res = this.computeResult(new FormData(e.target)); this.setState({ view: 'result', result: res }); if(typeof window !== 'undefined') window.scrollTo(0, 0); },
+      submit: (e) => { e.preventDefault(); },
+      resultZone: r ? r.zone : '',
+      resultLabel: r ? r.label : '',
+      resultColor: r ? r.color : '#241F1A',
+      resultSoft: r ? r.soft : '#F2ECE2',
+      resultMessage: r ? r.message : '',
+      resultIssues: r ? r.issues : [],
+      hasIssues: r ? (r.issues.length > 0) : false
+    };
+  }
+}
+</script>
+</body>
+</html>
